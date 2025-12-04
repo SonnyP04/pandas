@@ -5621,7 +5621,7 @@ class DataFrame(NDFrame, OpsMixin):
         axis_description_sub=", and 1 identifies the columns",
         see_also_sub=" or columns",
     )
-    @Appender(NDFrame.set_axis.__doc__)
+
     def set_axis(
         self,
         labels,
@@ -5629,6 +5629,47 @@ class DataFrame(NDFrame, OpsMixin):
         axis: Axis = 0,
         copy: bool | lib.NoDefault = lib.no_default,
     ) -> DataFrame:
+        """
+                Assign desired index to given axis.
+
+                Indexes for%(extended_summary_sub)s row labels can be changed by assigning
+                a list-like or Index.
+
+                Parameters
+                ----------
+                labels : list-like, Index
+                    The values for the new index.
+
+                axis : {0 or 'index', 1 or 'columns'}, default 0
+                    The axis to update. The value 0 identifies the rows. For `Series`
+                    this parameter is unused and defaults to 0.
+
+                copy : bool, default False
+                    Whether to make a copy of the underlying data.
+
+                    .. note::
+                        The `copy` keyword will change behavior in pandas 3.0.
+                        `Copy-on-Write
+                        <https://pandas.pydata.org/docs/dev/user_guide/copy_on_write.html>`__
+                        will be enabled by default, which means that all methods with a
+                        `copy` keyword will use a lazy copy mechanism to defer the copy and
+                        ignore the `copy` keyword. The `copy` keyword will be removed in a
+                        future version of pandas.
+
+                        You can already get the future behavior and improvements through
+                        enabling copy on write ``pd.options.mode.copy_on_write = True``
+
+                    .. deprecated:: 3.0.0
+
+                Returns
+                -------
+                DataFrame
+                    An object of type DataFrame.
+
+                See Also
+                --------
+                DataFrame.rename_axis : Alter the name of the index or columns.
+                """
         return super().set_axis(labels, axis=axis, copy=copy)
 
     @doc(
